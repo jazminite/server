@@ -98,14 +98,17 @@ export class ApiError extends Error {
 export enum GameType {
   Retail,
   Classic,
+  Forever,
 }
 
 function subdomain(gameType: GameType): string {
   if (gameType === GameType.Classic) {
     return "classic";
+  } else if (gameType === GameType.Forever) {
+    return "forever";
+  } else {
+    return "www";
   }
-
-  return "www";
 }
 
 export async function query<T, V extends Variables>(
